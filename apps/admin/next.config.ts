@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { ADMIN_BASE_PATH } from "./src/lib/admin-path";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -25,9 +26,11 @@ function loadRootEnv() {
 loadRootEnv();
 
 const nextConfig: NextConfig = {
+  basePath: ADMIN_BASE_PATH,
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname,"../.."),
   reactStrictMode: true,
+  poweredByHeader: false,
   transpilePackages: ["@keyantong/ops-shared"],
 };
 
