@@ -10,7 +10,21 @@
 		Referrer-Policy strict-origin-when-cross-origin
 		-Server
 	}
-	reverse_proxy portal:3000
+	@admin path /admin /admin/*
+	handle @admin {
+		header {
+			Cache-Control "no-store"
+			X-Robots-Tag "noindex, nofollow"
+			X-Frame-Options "DENY"
+		}
+		reverse_proxy admin:3001 {
+			header_down -Cache-Control
+			header_down -X-Powered-By
+		}
+	}
+	handle {
+		reverse_proxy portal:3000
+	}
 }
 
 www.{$SITE_ADDRESS:keyantong.online} {
