@@ -1,0 +1,35 @@
+# Production Caddy for KeyanTong
+# SITE_ADDRESS from compose env (default keyantong.online)
+# Harness: do NOT put harness.<domain> here until DNS exists — see Caddyfile.harness.example
+
+{$SITE_ADDRESS:keyantong.online} {
+	encode gzip zstd
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	@admin path /admin /admin/*
+	handle @admin {
+		header {
+			Cache-Control "no-store"
+			X-Robots-Tag "noindex, nofollow"
+			X-Frame-Options "DENY"
+			Permissions-Policy "camera=(), microphone=(), geolocation=()"
+			Cross-Origin-Opener-Policy "same-origin"
+			Cross-Origin-Resource-Policy "same-origin"
+		}
+		reverse_proxy admin:3001 {
+			header_down -Cache-Control
+			header_down -X-Powered-By
+		}
+	}
+	handle {
+		reverse_proxy portal:3000
+	}
+}
+
+www.{$SITE_ADDRESS:keyantong.online} {
+	redir https://{$SITE_ADDRESS:keyantong.online}{uri} permanent
+}

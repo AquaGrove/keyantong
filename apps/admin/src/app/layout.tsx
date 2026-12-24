@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: {
     default: "科研通管理端",
     template: "%s · 管理端",
   },
-  description: "科研通站长管理端（本机端口，勿对公网暴露）",
+  description: "科研通站务管理端",
   robots: { index: false, follow: false },
 };
 

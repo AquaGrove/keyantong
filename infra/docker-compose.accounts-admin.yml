@@ -1,0 +1,13 @@
+# Last overlay: read-only ResumeWind gateway socket for admin users/feedback.
+# Requires storage-secrets/resumewind-accounts-read.env (same tokens as the gateway).
+# Does not mount the accounts database. Do not pin the admin image here.
+services:
+  admin:
+    env_file:
+      - path: ${KT_STORAGE_SECRETS_DIR:-/data/keyantong/storage-secrets}/resumewind-accounts-read.env
+        format: raw
+    environment:
+      RESUMEWIND_ACCOUNTS_SOCKET: /run/rw-accounts/gateway.sock
+    group_add: ["1000"]
+    volumes:
+      - /data/resumewind/production/gateway:/run/rw-accounts:ro
